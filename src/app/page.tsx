@@ -6,6 +6,13 @@ import { Item, SectionList } from "@/components/section-list";
 
 const workItems: Item[] = [
   {
+    title: "Fiscal Ox",
+    role: "Junior Software Developer Intern",
+    period: "Sep 2025 - Oct 2025",
+    description: "Developed IPD and OPD modules for a hospital management system with a responsive, modular frontend and dynamic dashboards, delivering a functional MVP aligned with real hospital workflows.",
+    href: ""
+  },
+  {
     title: "Ovkay Logistics",
     role: "full-stack Engineer",
     period: "Jan 2025 - Apr 2025",

@@ -16,7 +16,7 @@ export function Header() {
                 </div>
                 <div className="flex items-center gap-2">
                     <Building2 className="w-4 h-4" />
-                    currently tech-lead for @recens.co.in
+                    currently exploring product ideas.
                 </div>
             </div>
             <p className="leading-relaxed tracking-wider text-wrap animate-fade-in-up">
