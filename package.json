@@ -15,7 +15,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shiki": "^3.20.0",
-    "use-scramble": "^2.2.15"
+    "use-scramble": "^2.2.15",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.18",

@@ -1,5 +1,6 @@
 import ProjectCard from "@/components/project-card";
 import { ScrambleText } from "@/components/scramble-text";
+import { Metadata } from "next";
 
 const projects = [
     {
@@ -100,3 +101,15 @@ export default function ProjectsPage() {
         </main>
     );
 }
+
+export const metadata: Metadata = {
+    title: "Projects",
+    description: "Some of the projects I've worked on.",
+    openGraph: {
+        images: [
+            {
+                url: "https://www.harshavadluri.com/og/home?title=projects",
+            },
+        ],
+    },
+};

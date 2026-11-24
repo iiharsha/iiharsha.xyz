@@ -1,81 +1,84 @@
-import fs from "fs"
-import path from "path"
+import fs from "fs";
+import path from "path";
+import { z } from "zod";
 
-export type Metadata = {
-    title: string,
-    description: string,
-    date: string
-}
+const metadataSchema = z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.string(),
+    draft: z
+        .string()
+        .transform((val) => val === "true")
+        .optional()
+        .default(false),
+});
+
+export type Metadata = z.infer<typeof metadataSchema>;
 
 export type FrontmatterParseResult = {
-    metadata: Metadata,
-    content: string
-}
+    metadata: Metadata;
+    content: string;
+};
 
 export type MDXFileData = FrontmatterParseResult & {
-    slug: string
-}
+    slug: string;
+};
 
 export function getPosts(): MDXFileData[] {
-    return getMDXData(path.join(process.cwd(), "posts"))
+    return getMDXData(path.join(process.cwd(), "posts"));
 }
 
 export function getPostBySlug(slug: string): MDXFileData | null {
-    return getPosts().find((post) => post.slug === slug) ?? null
+    return getPosts().find((post) => post.slug === slug) ?? null;
 }
 
 function parseFrontmatter(fileContent: string): FrontmatterParseResult {
-    const frontmatterRegex = /---\s*([\s\S]*?)\s*---/
-    const match = frontmatterRegex.exec(fileContent)
+    const frontmatterRegex = /---\s*([\s\S]*?)\s*---/;
+    const match = frontmatterRegex.exec(fileContent);
 
-    if (!match) {
-        throw new Error("No frontmatter found")
+    if (!match?.[1]) {
+        throw new Error("No frontmatter found");
     }
 
-    const frontmatter = match[1]
+    const content = fileContent.replace(frontmatterRegex, "").trim();
+    const frontmatterLines = match[1].trim().split("\n");
+    const raw: Record<string, string> = {};
 
-    if (!frontmatter) {
-        throw new Error("No frontmatter found")
-    }
-
-    const content = fileContent.replace(frontmatterRegex, "").trim()
-    const frontmatterLines = frontmatter.trim().split("\n")
-    const metadata: Partial<Metadata> = {}
-
-    frontmatterLines.forEach((line) => {
-        const [key, ...values] = line.split(": ")
-        let value = values.join(": ").trim()
-        value = value.replace(/^['"](.*)['"]$/, "$1")
-        if (key && value) {
-            metadata[key.trim() as keyof Metadata] = value
+    for (const line of frontmatterLines) {
+        const [key, ...values] = line.split(": ");
+        if (!key) continue;
+        let value = values.join(": ").trim();
+        value = value.replace(/^['"](.*)['"]$/, "$1");
+        if (value) {
+            raw[key.trim()] = value;
         }
-    })
+    }
 
-    return { metadata: metadata as Metadata, content }
+    const metadata = metadataSchema.parse(raw);
+    return { metadata, content };
 }
 
 function getMDXFiles(dir: string): string[] {
-    return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx")
+    return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
 }
 
 function readMDXFile(filePath: string): FrontmatterParseResult {
-    const rawContent = fs.readFileSync(filePath, "utf-8")
+    const rawContent = fs.readFileSync(filePath, "utf-8");
 
-    return parseFrontmatter(rawContent)
+    return parseFrontmatter(rawContent);
 }
 
-
 function getMDXData(dir: string): MDXFileData[] {
-    const mdxFiles = getMDXFiles(dir)
+    const mdxFiles = getMDXFiles(dir);
 
     return mdxFiles.map((file) => {
-        const { metadata, content } = readMDXFile(path.join(dir, file))
-        const slug = path.basename(file, path.extname(file))
+        const { metadata, content } = readMDXFile(path.join(dir, file));
+        const slug = path.basename(file, path.extname(file));
 
         return {
             metadata,
             slug,
-            content
-        }
-    })
+            content,
+        };
+    });
 }
