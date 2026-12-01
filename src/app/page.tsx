@@ -1,4 +1,4 @@
-import { BlogSection } from "@/components/blog-section";
+// import { BlogSection } from "@/components/blog-section";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { LinksSection } from "@/components/links-section";
@@ -63,7 +63,8 @@ export default function Home() {
                 viewAllHref="/projects"
                 viewAllText="projects"
             />
-            <BlogSection />
+            {/*<BlogSection /> we ignore the blog section for now to keep the
+                portfolio more minimal until later*/}
             <LinksSection />
             <Footer />
         </>

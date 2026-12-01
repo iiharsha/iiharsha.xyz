@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -14,24 +14,24 @@ export function Navbar() {
                 document.activeElement?.tagName === "TEXTAREA" ||
                 event.target instanceof HTMLInputElement
             ) {
-                return
+                return;
             }
 
             switch (event.key.toLowerCase()) {
                 case "h":
-                    router.push('/')
-                    break
-                case "b":
-                    router.push('/blog')
-                    break
+                    router.push("/");
+                    break;
+                // case "b":
+                //     router.push('/blog')
+                //     break
                 case "p":
-                    router.push('projects')
-                    break
+                    router.push("projects");
+                    break;
             }
-        }
+        };
 
-        window.addEventListener("keydown", handleKeyPress)
-        return () => window.removeEventListener("keydown", handleKeyPress)
+        window.addEventListener("keydown", handleKeyPress);
+        return () => window.removeEventListener("keydown", handleKeyPress);
     }, [router]);
 
     return (
@@ -43,12 +43,12 @@ export function Navbar() {
                 >
                     [h] home
                 </Link>
-                <Link
+                {/*<Link
                     href="/blog"
                     className="hover:text-accent transition-colors duration-200"
                 >
                     [b] blog
-                </Link>
+                </Link>*/}
                 <Link
                     href="/projects"
                     className="hover:text-accent transition-colors duration-200"
@@ -57,5 +57,5 @@ export function Navbar() {
                 </Link>
             </div>
         </nav>
-    )
-};
+    );
+}
