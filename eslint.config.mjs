@@ -1,16 +1,26 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
+import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
 
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+    ...nextCoreWebVitals,
+    ...nextTypescript,
+    {
+        ignores: [
+            "node_modules/**",
+            ".next/**",
+            "out/**",
+            "build/**",
+            "next-env.d.ts",
+            "src/app/_blog/**", // our ignore blog pages
+        ],
+    },
+    {
+        files: ["src/app/og/**/route.tsx"],
+        rules: {
+            "@next/next/no-img-element": "off",
+            "jsx-ally/alt-text": "off",
+        },
+    },
 ];
 
 export default eslintConfig;

@@ -10,21 +10,25 @@ export function Header() {
                 </span>
             </h1>
             <div className="flex flex-col gap-2 text-gray-400">
-                <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4" />
-                    hyderabad, india
-                </div>
-                <div className="flex items-center gap-2">
-                    <Building2 className="w-4 h-4" />
-                    currently exploring product ideas.
-                </div>
+                <div className="flex items-center gap-2">hyderabad, india</div>
+                <div className="flex items-center gap-2">software engineer</div>
             </div>
-            <p className="leading-relaxed tracking-wider text-wrap animate-fade-in-up">
-                20 year old cs undergrad student. i love building and solving problems.
-                passionate about system design and architecture. the terminal is where i live.
-                if i&apos;m not coding, i&apos;m probably in the gym, watching movies or building side
-                projects for fun.
-            </p>
+            <div className="space-y-4 leading-relaxed tracking-wider animate-fade-in-up">
+                <p>
+                    I build things, break things, and occasionally make them
+                    work.
+                </p>
+                <p>
+                    Full-stack developer focused on building useful software and
+                    integrating AI into real-world products. Curious about
+                    systems, obsessed with figuring out how things work under
+                    the hood.
+                </p>
+                <p>
+                    Currently turning caffeine, code, and questionable amounts
+                    of debugging into software.
+                </p>
+            </div>
         </header>
-    )
+    );
 }

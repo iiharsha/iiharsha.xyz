@@ -1,13 +1,15 @@
-import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
-import { getPosts } from "@/lib/blog"
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { getPosts } from "@/lib/blog";
+import { formatDate } from "@/lib/utils";
 
 const posts = getPosts()
     .sort(
         (a, b) =>
-            new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime()
+            new Date(b.metadata.date).getTime() -
+            new Date(a.metadata.date).getTime(),
     )
-    .slice(0, 4)
+    .slice(0, 4);
 
 export function BlogSection() {
     return (
@@ -18,7 +20,10 @@ export function BlogSection() {
             </h2>
             <div className="space-y-4">
                 {posts.map((post, index) => (
-                    <div key={index} className="flex justify-between items-center group">
+                    <div
+                        key={index}
+                        className="flex justify-between items-center group"
+                    >
                         <Link
                             href={`/blog/${post.slug}`}
                             className="text-gray-200 hover:text-accent transition-colors duration-200"
@@ -39,15 +44,5 @@ export function BlogSection() {
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </Link>
         </section>
-    )
-}
-
-function formatDate(dateString: string) {
-    return new Date(dateString)
-        .toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-        })
-        .toLowerCase()
+    );
 }
